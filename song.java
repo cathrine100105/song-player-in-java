@@ -1,0 +1,53 @@
+import javax.sound.sampled.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class song {
+    public static void main(String[] args) {
+        String filePath = "src\\Ethir Neechal.wav ";
+
+        File file = new File(filePath);
+        try(Scanner scanner = new Scanner(System.in);
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file)){
+            Clip clip = AudioSystem.getClip();
+            clip.open(audioStream);
+
+            String response =" ";
+
+            while (!response.equals("Q")){
+                System.out.println("P = Play");
+                System.out.println("S = Stop");
+                System.out.println("R = Reset");
+                System.out.println("Q = Quit");
+                System.out.print("Enter Your Choice : ");
+
+                response = scanner.next().toUpperCase();
+
+                switch (response){
+                    case "P" -> clip.start();
+                    case "S" -> clip.stop();
+                    case "R" -> clip.setMicrosecondPosition(0);
+                    case "Q" -> clip.close();
+                }
+
+            }
+        }
+        catch (LineUnavailableException e) {
+            System.out.println("Unable to access audio resource");
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("Could not locate the file");
+        }
+        catch (UnsupportedAudioFileException e) {
+            System.out.println(" audio file is not supported");
+        }
+        catch (IOException e) {
+            System.out.println("Something wrong");
+        }
+        finally {
+            System.out.println("Bye!");
+        }
+    }
+}
